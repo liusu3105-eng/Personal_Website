@@ -1,0 +1,96 @@
+---
+import { Github, Mail, Music2, Tag, Video } from 'lucide-astro';
+import { profile, socialLinks } from '../../data/site';
+
+interface Props {
+  postCount: number;
+  categories: [string, number][];
+  tags: [string, number][];
+}
+
+const { postCount, categories, tags } = Astro.props;
+
+const socialIconMap = {
+  github: Github,
+  mail: Mail,
+  video: Video,
+};
+---
+
+<aside class="space-y-5">
+  <section class="soft-card p-6 text-center">
+    <img class="mx-auto h-24 w-24 rounded-full border-4 border-white object-cover shadow-lg" src={profile.avatar} alt={profile.name} />
+    <h2 class="mt-4 text-2xl font-bold text-slate-900">{profile.name}</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600">{profile.bio}</p>
+    <div class="mt-5 flex justify-center gap-2">
+      {
+        socialLinks.map((item) => {
+          const Icon = socialIconMap[item.type as keyof typeof socialIconMap];
+          return (
+            <a class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-sky-50 text-sky-700 transition hover:bg-sky-100" href={item.href} aria-label={item.label}>
+              <Icon size={18} />
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="soft-card p-5">
+    <h3 class="text-base font-semibold text-slate-900">站点统计</h3>
+    <div class="mt-4 grid grid-cols-2 gap-3 text-center">
+      <div class="rounded-2xl bg-sky-50 p-4">
+        <div class="text-2xl font-bold text-sky-700">{postCount}</div>
+        <div class="text-xs text-slate-500">文章数</div>
+      </div>
+      <div class="rounded-2xl bg-sky-50 p-4">
+        <div class="text-2xl font-bold text-sky-700">{tags.length}</div>
+        <div class="text-xs text-slate-500">标签数</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft-card p-5">
+    <div class="flex items-center gap-2 text-base font-semibold text-slate-900">
+      <Music2 size={18} />
+      <h3>音乐</h3>
+    </div>
+    <div class="mt-4 rounded-2xl bg-sky-50 p-4">
+      <p class="text-sm font-medium text-slate-700">暂未播放</p>
+      <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-white">
+        <div class="h-full w-1/4 rounded-full bg-sky-400"></div>
+      </div>
+      <p class="mt-2 text-xs text-slate-500">播放器第一阶段先做静态 UI。</p>
+    </div>
+  </section>
+
+  <section class="soft-card p-5">
+    <h3 class="text-base font-semibold text-slate-900">分类</h3>
+    <div class="mt-4 space-y-2">
+      {
+        categories.map(([category, count]) => (
+          <a class="flex items-center justify-between rounded-2xl bg-white/70 px-4 py-2 text-sm transition hover:bg-sky-50" href={`/archive/?category=${encodeURIComponent(category)}`}>
+            <span>{category}</span>
+            <span class="text-sky-700">{count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="soft-card p-5">
+    <div class="flex items-center gap-2 text-base font-semibold text-slate-900">
+      <Tag size={18} />
+      <h3>标签</h3>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {
+        tags.map(([tag, count]) => (
+          <a class="rounded-full bg-sky-50 px-3 py-1 text-sm text-sky-700 transition hover:bg-sky-100" href={`/archive/?tag=${encodeURIComponent(tag)}`}>
+            #{tag} <span class="text-xs text-sky-500">{count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</aside>

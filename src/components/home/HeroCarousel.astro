@@ -1,0 +1,58 @@
+---
+import { HERO_IMAGES } from '../../consts';
+---
+
+<section class="relative flex min-h-screen items-center justify-center overflow-hidden text-white">
+  <div class="absolute inset-0">
+    {
+      HERO_IMAGES.map((image, index) => (
+        <img
+          src={image}
+          alt=""
+          class:list={[
+            'hero-slide absolute inset-0 h-full w-full object-cover',
+            index === 0 && 'is-active',
+          ]}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      ))
+    }
+  </div>
+  <div class="absolute inset-0 bg-slate-950/38"></div>
+  <div class="relative z-10 mx-auto max-w-4xl px-5 text-center drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+    <p class="mb-5 text-sm font-medium tracking-[0.24em] text-white/80">WELCOME</p>
+    <h1 class="text-5xl font-bold sm:text-6xl lg:text-7xl">Personal Blog</h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-white/90 sm:text-2xl">
+      <span class="typewriter">记录生活、学习和每一次小小的折腾。</span>
+    </p>
+  </div>
+  <a href="#content" class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/35 bg-white/20 px-4 py-2 text-sm text-white backdrop-blur-md transition hover:bg-white/30">
+    向下浏览
+  </a>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  let current = 0;
+
+  if (slides.length > 1) {
+    window.setInterval(() => {
+      slides[current]?.classList.remove('is-active');
+      current = (current + 1) % slides.length;
+      slides[current]?.classList.add('is-active');
+    }, 5000);
+  }
+</script>
+
+<style>
+  .hero-slide {
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.2s ease, transform 6s ease;
+  }
+
+  .hero-slide.is-active {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+</style>

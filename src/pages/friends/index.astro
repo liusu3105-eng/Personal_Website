@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { friends } from '../../data/site';
+---
+
+<BaseLayout title="友链" description="朋友们的网站">
+  <main class="container-page page-section pt-32">
+    <div class="mb-8">
+      <p class="text-sm font-medium text-sky-700">Friends</p>
+      <h1 class="text-4xl font-bold text-slate-950">友链</h1>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      {
+        friends.map((friend) => (
+          <a class="soft-card block p-6 transition hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(54,119,179,0.2)]" href={friend.url}>
+            <h2 class="text-xl font-bold text-slate-950">{friend.name}</h2>
+            <p class="mt-3 leading-7 text-slate-600">{friend.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

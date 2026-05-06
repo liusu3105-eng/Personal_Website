@@ -1,0 +1,404 @@
+---
+import {
+  BookOpen,
+  ChevronDown,
+  Github,
+  Home,
+  Mail,
+  Menu,
+  MessageCircle,
+  Moon,
+  Music2,
+  Palette,
+  Search,
+  Sparkles,
+  UserRound,
+  Video,
+  X,
+} from 'lucide-astro';
+import { NAV_ITEMS } from '../../consts';
+import { getPostSlug, getPublishedPosts } from '../../utils/blog';
+
+const currentPath = Astro.url.pathname;
+const posts = await getPublishedPosts();
+const searchItems = posts.map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  category: post.data.category,
+  tags: post.data.tags,
+  href: `/blog/${getPostSlug(post)}/`,
+}));
+
+const iconMap = {
+  首页: Home,
+  归档: BookOpen,
+  友链: Sparkles,
+  留言: MessageCircle,
+};
+---
+
+<header class="site-header fixed left-0 right-0 top-4 z-50 px-3">
+  <nav class="site-nav mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-sm text-slate-800">
+    <a href="/" class="brand-link flex shrink-0 items-center gap-2 px-3 py-2 font-semibold text-slate-900">
+      <Sparkles size={18} />
+      <span>Personal Blog</span>
+    </a>
+
+    <button
+      class="mobile-menu-button nav-icon-button inline-flex h-10 w-10 items-center justify-center lg:hidden"
+      type="button"
+      aria-label="打开导航"
+      aria-expanded="false"
+    >
+      <Menu class="menu-icon" size={20} />
+      <X class="close-icon hidden" size={20} />
+    </button>
+
+    <div class="nav-panel hidden items-center gap-1 lg:flex">
+      {
+        NAV_ITEMS.map((item) => {
+          const Icon = iconMap[item.label as keyof typeof iconMap];
+          const active = currentPath === item.href;
+          return (
+            <a
+              href={item.href}
+              class:list={[
+                'nav-link inline-flex items-center gap-1.5 px-3 py-2',
+                active && 'is-current',
+              ]}
+            >
+              <Icon size={16} />
+              <span>{item.label}</span>
+            </a>
+          );
+        })
+      }
+
+      <div class="dropdown group relative">
+        <button class="dropdown-trigger nav-link inline-flex cursor-pointer items-center gap-1.5 px-3 py-2" type="button" aria-expanded="false">
+          <UserRound size={16} />
+          <span>我的</span>
+          <ChevronDown size={14} />
+        </button>
+        <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-36 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/gallery/">相册</a>
+          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/bangumi/">番组计划</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown group relative">
+        <button class="dropdown-trigger nav-link inline-flex cursor-pointer items-center gap-1.5 px-3 py-2" type="button" aria-expanded="false">
+          <UserRound size={16} />
+          <span>关于</span>
+          <ChevronDown size={14} />
+        </button>
+        <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-32 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/about/">关于我</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown group relative">
+        <button class="dropdown-trigger nav-link inline-flex cursor-pointer items-center gap-1.5 px-3 py-2" type="button" aria-expanded="false">
+          <Sparkles size={16} />
+          <span>链接</span>
+          <ChevronDown size={14} />
+        </button>
+        <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-36 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
+          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="https://github.com/"><Github size={15} />GitHub</a>
+          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="mailto:hello@example.com"><Mail size={15} />E-mail</a>
+          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="https://www.bilibili.com/"><Video size={15} />哔哩哔哩</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-shell relative flex h-11 items-center rounded-lg bg-slate-900/[0.04] transition hover:bg-slate-900/[0.06] focus-within:bg-slate-900/[0.06]">
+        <Search size={18} class="pointer-events-none absolute left-3 text-slate-500/70" />
+        <input class="search-input h-full w-36 bg-transparent pl-10 pr-3 text-sm text-slate-700 outline-none transition-all placeholder:text-slate-500/70 focus:w-56" type="search" placeholder="搜索" autocomplete="off" aria-haspopup="dialog" aria-expanded="false" />
+      </div>
+    </div>
+
+    <div class="hidden shrink-0 items-center gap-1 lg:flex">
+      <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="音乐">
+        <Music2 size={18} />
+      </button>
+      <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="主题颜色">
+        <Palette size={18} />
+      </button>
+      <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="明暗模式">
+        <Moon size={18} />
+      </button>
+    </div>
+  </nav>
+  <section id="search" class="search-panel float-panel pointer-events-none invisible absolute right-4 top-[calc(100%+8px)] w-[min(30rem,calc(100vw-2rem))] translate-y-2 rounded-2xl border border-sky-100 bg-white/92 p-2 opacity-0 shadow-2xl backdrop-blur-xl transition">
+    <div class="search-results max-h-[55vh] overflow-auto"></div>
+  </section>
+</header>
+
+<script define:vars={{ searchItems }}>
+  const button = document.querySelector('.mobile-menu-button');
+  const panel = document.querySelector('.nav-panel');
+  const menuIcon = document.querySelector('.menu-icon');
+  const closeIcon = document.querySelector('.close-icon');
+  const siteHeader = document.querySelector('.site-header');
+  const dropdowns = [...document.querySelectorAll('.dropdown')];
+  const searchShell = document.querySelector('.search-shell');
+  const searchPanel = document.querySelector('.search-panel');
+  const searchInput = document.querySelector('.search-input');
+  const searchResults = document.querySelector('.search-results');
+
+  button?.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isOpen));
+    panel?.classList.toggle('hidden', isOpen);
+    panel?.classList.toggle('mobile-open', !isOpen);
+    menuIcon?.classList.toggle('hidden', !isOpen);
+    closeIcon?.classList.toggle('hidden', isOpen);
+  });
+
+  const closeDropdowns = (except) => {
+    dropdowns.forEach((dropdown) => {
+      if (dropdown === except) return;
+      dropdown.classList.remove('is-open');
+      dropdown.querySelector('.dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  dropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector('.dropdown-trigger');
+    trigger?.addEventListener('click', (event) => {
+      event.preventDefault();
+      const willOpen = !dropdown.classList.contains('is-open');
+      closeDropdowns(dropdown);
+      dropdown.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  const renderSearchResults = () => {
+    if (!searchResults || !(searchInput instanceof HTMLInputElement)) return;
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+      searchResults.innerHTML = '';
+      searchPanel?.classList.remove('is-open');
+      return;
+    }
+
+    const matched = searchItems.filter((item) =>
+      [item.title, item.description, item.category, ...item.tags].join(' ').toLowerCase().includes(query),
+    );
+
+    if (!matched.length) {
+      searchResults.innerHTML = '';
+      searchPanel?.classList.remove('is-open');
+      return;
+    }
+
+    searchPanel?.classList.add('is-open');
+    searchResults.innerHTML = matched
+      .map(
+        (item) => `
+              <a class="block rounded-xl px-3 py-2 transition hover:bg-sky-50" href="${item.href}">
+                <div class="font-semibold text-slate-900">${item.title}</div>
+                <div class="mt-1 line-clamp-2 text-sm text-slate-500">${item.description}</div>
+              </a>
+            `,
+      )
+      .join('');
+  };
+
+  const openSearch = () => {
+    searchShell?.classList.add('is-active');
+    searchInput?.setAttribute('aria-expanded', 'true');
+    renderSearchResults();
+  };
+
+  const closeSearch = () => {
+    searchPanel?.classList.remove('is-open');
+    searchShell?.classList.remove('is-active');
+    searchInput?.setAttribute('aria-expanded', 'false');
+  };
+
+  searchInput?.addEventListener('focus', () => {
+    closeDropdowns();
+    openSearch();
+  });
+
+  searchInput?.addEventListener('click', openSearch);
+  searchInput?.addEventListener('input', renderSearchResults);
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (!target.closest('.dropdown')) closeDropdowns();
+    if (!target.closest('.search-panel') && !target.closest('.search-shell')) closeSearch();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeDropdowns();
+      closeSearch();
+    }
+  });
+
+  if (window.location.hash === '#search') {
+    openSearch();
+    window.setTimeout(() => searchInput?.focus(), 30);
+  }
+
+  const updateHeaderState = () => {
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 80);
+  };
+
+  updateHeaderState();
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
+</script>
+
+<style>
+  .site-header {
+    transition:
+      top 220ms ease,
+      padding 220ms ease;
+  }
+
+  .site-nav {
+    border-radius: 0;
+    background: transparent;
+    color: rgba(24, 24, 27, 0.92);
+    font-weight: 700;
+    text-shadow: none;
+    transition:
+      background-color 220ms ease,
+      border-radius 220ms ease,
+      box-shadow 220ms ease,
+      backdrop-filter 220ms ease,
+      max-width 220ms ease,
+      padding 220ms ease;
+  }
+
+  .site-header.is-scrolled {
+    top: 0;
+    padding-inline: 0.75rem;
+  }
+
+  .site-header.is-scrolled .site-nav {
+    max-width: 92rem;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-top: 0;
+    border-radius: 0 0 18px 18px;
+    background: rgba(255, 255, 255, 0.84);
+    box-shadow: 0 18px 45px rgba(30, 64, 112, 0.14);
+    backdrop-filter: blur(22px);
+    color: rgba(15, 23, 42, 0.9);
+    text-shadow: none;
+  }
+
+  .brand-link,
+  .nav-link,
+  .nav-icon-button {
+    border-radius: 12px;
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .brand-link:hover,
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link.is-current,
+  .search-shell.is-active {
+    background: rgba(15, 23, 42, 0.06);
+    color: rgba(24, 24, 27, 0.96);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  .brand-link:hover,
+  .nav-link:hover,
+  .nav-icon-button:hover {
+    transform: translateY(-1px);
+  }
+
+  .brand-link:active,
+  .nav-link:active,
+  .nav-icon-button:active {
+    transform: scale(0.92);
+  }
+
+  .nav-icon-button {
+    color: currentColor;
+  }
+
+  .nav-icon-button:hover,
+  .nav-icon-button:focus-visible {
+    background: rgba(15, 23, 42, 0.06);
+    color: rgba(24, 24, 27, 0.96);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  .dropdown.is-open .dropdown-menu,
+  .search-panel.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dropdown:hover .dropdown-trigger,
+  .dropdown:focus-within .dropdown-trigger,
+  .dropdown.is-open .dropdown-trigger {
+    background: rgba(15, 23, 42, 0.06);
+    color: rgba(24, 24, 27, 0.96);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  @media (max-width: 1023px) {
+    .site-nav {
+      border: 1px solid var(--color-border);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-panel.mobile-open {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      top: calc(100% + 10px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      border: 1px solid var(--color-border);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-panel.mobile-open .dropdown-menu {
+      position: static;
+      grid-column: 1 / -1;
+      padding-top: 4px;
+    }
+
+    .nav-panel.mobile-open .search-shell {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .nav-panel.mobile-open .search-input,
+    .nav-panel.mobile-open .search-input:focus {
+      width: 100%;
+    }
+  }
+</style>
