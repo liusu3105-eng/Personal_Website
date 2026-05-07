@@ -19,26 +19,26 @@ const href = `/blog/${getPostSlug(post)}/`;
           <CalendarDays size={15} />
           {formatDate(post.data.pubDate)}
         </span>
-        <a class="inline-flex items-center gap-1.5 text-sky-700" href={`/archive/?category=${encodeURIComponent(post.data.category)}`}>
+        <a class="theme-text inline-flex items-center gap-1.5" href={`/archive/?category=${encodeURIComponent(post.data.category)}`}>
           <Folder size={15} />
           {post.data.category}
         </a>
       </div>
-      <h2 class="mt-3 text-2xl font-bold text-slate-900 transition group-hover:text-sky-700">
+      <h2 class="theme-title-hover mt-3 text-2xl font-bold text-slate-900 transition">
         <a href={href}>{post.data.title}</a>
       </h2>
       <p class="mt-3 line-clamp-3 text-base leading-7 text-slate-600">{post.data.description}</p>
       <div class="mt-5 flex flex-wrap gap-2">
         {
           post.data.tags.map((tag) => (
-            <a class="rounded-full bg-sky-50 px-3 py-1 text-sm text-sky-700 hover:bg-sky-100" href={`/archive/?tag=${encodeURIComponent(tag)}`}>
+            <a class="theme-pill rounded-full px-3 py-1 text-sm" href={`/archive/?tag=${encodeURIComponent(tag)}`}>
               #{tag}
             </a>
           ))
         }
       </div>
     </div>
-    <a class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700 transition group-hover:bg-sky-500 group-hover:text-white" href={href} aria-label={`阅读 ${post.data.title}`}>
+    <a class="theme-arrow-button inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition" href={href} aria-label={`阅读 ${post.data.title}`}>
       <ArrowRight size={20} />
     </a>
   </div>

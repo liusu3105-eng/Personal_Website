@@ -2,7 +2,7 @@
 import { HERO_IMAGES } from '../../consts';
 ---
 
-<section class="relative flex min-h-screen items-center justify-center overflow-hidden text-white">
+<section class="hero-section relative flex min-h-screen items-center justify-center overflow-hidden text-white">
   <div class="absolute inset-0">
     {
       HERO_IMAGES.map((image, index) => (
@@ -19,7 +19,8 @@ import { HERO_IMAGES } from '../../consts';
     }
   </div>
   <div class="absolute inset-0 bg-slate-950/38"></div>
-  <div class="relative z-10 mx-auto max-w-4xl px-5 text-center drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
+  <div class="hero-wave absolute inset-x-0 bottom-0 z-[1] h-32"></div>
+  <div class="hero-copy relative z-10 mx-auto max-w-4xl px-5 text-center drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]">
     <p class="mb-5 text-sm font-medium tracking-[0.24em] text-white/80">WELCOME</p>
     <h1 class="text-5xl font-bold sm:text-6xl lg:text-7xl">Personal Blog</h1>
     <p class="mx-auto mt-6 max-w-2xl text-lg text-white/90 sm:text-2xl">
@@ -34,14 +35,29 @@ import { HERO_IMAGES } from '../../consts';
 <script>
   const slides = [...document.querySelectorAll('.hero-slide')];
   let current = 0;
+  let carouselTimer;
 
-  if (slides.length > 1) {
-    window.setInterval(() => {
+  const startCarousel = () => {
+    if (slides.length <= 1 || carouselTimer) return;
+    carouselTimer = window.setInterval(() => {
       slides[current]?.classList.remove('is-active');
       current = (current + 1) % slides.length;
       slides[current]?.classList.add('is-active');
     }, 5000);
-  }
+  };
+
+  const stopCarousel = () => {
+    if (!carouselTimer) return;
+    window.clearInterval(carouselTimer);
+    carouselTimer = undefined;
+  };
+
+  const syncCarousel = () => {
+    document.documentElement.dataset.bannerCarousel === 'off' ? stopCarousel() : startCarousel();
+  };
+
+  syncCarousel();
+  window.addEventListener('banner-carousel-change', syncCarousel);
 </script>
 
 <style>
@@ -54,5 +70,21 @@ import { HERO_IMAGES } from '../../consts';
   .hero-slide.is-active {
     opacity: 1;
     transform: scale(1.06);
+  }
+
+  .hero-wave {
+    background: linear-gradient(170deg, transparent 0 46%, rgba(255, 255, 255, 0.46) 47% 58%, rgba(255, 255, 255, 0.72) 59% 100%);
+    opacity: 0.88;
+    transform-origin: bottom;
+    animation: hero-wave 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes hero-wave {
+    from {
+      transform: translateY(10px) skewY(-1.4deg);
+    }
+    to {
+      transform: translateY(0) skewY(1.2deg);
+    }
   }
 </style>
