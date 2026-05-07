@@ -2,18 +2,26 @@
 import {
   BookOpen,
   ChevronDown,
+  Check,
   Github,
+  Grid3X3,
   Home,
+  Image,
+  LayoutList,
   Mail,
+  Maximize,
   Menu,
   MessageCircle,
   Moon,
   Music2,
   Palette,
   Search,
+  Square,
   Sparkles,
+  Text,
   UserRound,
   Video,
+  Waves,
   X,
 } from 'lucide-astro';
 import { NAV_ITEMS } from '../../consts';
@@ -81,9 +89,9 @@ const iconMap = {
           <ChevronDown size={14} />
         </button>
         <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-36 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
-          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
-          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/gallery/">相册</a>
-          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/bangumi/">番组计划</a>
+          <div class="theme-border rounded-2xl border bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="theme-hover-bg block rounded-xl px-3 py-2" href="/gallery/">相册</a>
+          <a class="theme-hover-bg block rounded-xl px-3 py-2" href="/bangumi/">番组计划</a>
           </div>
         </div>
       </div>
@@ -95,8 +103,8 @@ const iconMap = {
           <ChevronDown size={14} />
         </button>
         <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-32 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
-          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
-          <a class="block rounded-xl px-3 py-2 hover:bg-sky-50" href="/about/">关于我</a>
+          <div class="theme-border rounded-2xl border bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="theme-hover-bg block rounded-xl px-3 py-2" href="/about/">关于我</a>
           </div>
         </div>
       </div>
@@ -108,10 +116,10 @@ const iconMap = {
           <ChevronDown size={14} />
         </button>
         <div class="dropdown-menu pointer-events-none invisible absolute left-0 top-full min-w-36 pt-2 opacity-0 transition group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
-          <div class="rounded-2xl border border-sky-100 bg-white/90 p-2 shadow-lg backdrop-blur-xl">
-          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="https://github.com/"><Github size={15} />GitHub</a>
-          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="mailto:hello@example.com"><Mail size={15} />E-mail</a>
-          <a class="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-sky-50" href="https://www.bilibili.com/"><Video size={15} />哔哩哔哩</a>
+          <div class="theme-border rounded-2xl border bg-white/90 p-2 shadow-lg backdrop-blur-xl">
+          <a class="theme-hover-bg flex items-center gap-2 rounded-xl px-3 py-2" href="https://github.com/"><Github size={15} />GitHub</a>
+          <a class="theme-hover-bg flex items-center gap-2 rounded-xl px-3 py-2" href="mailto:hello@example.com"><Mail size={15} />E-mail</a>
+          <a class="theme-hover-bg flex items-center gap-2 rounded-xl px-3 py-2" href="https://www.bilibili.com/"><Video size={15} />哔哩哔哩</a>
           </div>
         </div>
       </div>
@@ -126,7 +134,7 @@ const iconMap = {
       <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="音乐">
         <Music2 size={18} />
       </button>
-      <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="主题颜色">
+      <button class="theme-toggle nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="主题颜色" aria-haspopup="dialog" aria-expanded="false">
         <Palette size={18} />
       </button>
       <button class="nav-icon-button inline-flex h-10 w-10 items-center justify-center" type="button" aria-label="明暗模式">
@@ -134,8 +142,51 @@ const iconMap = {
       </button>
     </div>
   </nav>
-  <section id="search" class="search-panel float-panel pointer-events-none invisible absolute right-4 top-[calc(100%+8px)] w-[min(30rem,calc(100vw-2rem))] translate-y-2 rounded-2xl border border-sky-100 bg-white/92 p-2 opacity-0 shadow-2xl backdrop-blur-xl transition">
+  <section id="search" class="search-panel float-panel theme-border pointer-events-none invisible absolute right-4 top-[calc(100%+8px)] w-[min(30rem,calc(100vw-2rem))] translate-y-2 rounded-2xl border bg-white/92 p-2 opacity-0 shadow-2xl backdrop-blur-xl transition">
     <div class="search-results max-h-[55vh] overflow-auto"></div>
+  </section>
+  <section class="theme-panel pointer-events-none invisible absolute right-4 top-[calc(100%+8px)] w-[min(22rem,calc(100vw-2rem))] translate-y-2 rounded-2xl border border-white/70 p-4 opacity-0 shadow-2xl backdrop-blur-2xl transition">
+    <div class="theme-panel-content">
+      <div>
+        <div class="theme-section-title">
+          <span>主题色相</span>
+          <output class="theme-hue-value rounded-lg px-3 py-1 text-sm font-bold">205</output>
+        </div>
+        <input class="theme-hue-slider mt-2 w-full" type="range" min="0" max="360" value="205" aria-label="主题色相" />
+      </div>
+
+      <div>
+        <div class="theme-section-title">
+          <span>壁纸模式</span>
+        </div>
+        <div class="mt-2 grid gap-1.5">
+          <button class="theme-option is-selected" type="button"><Image size={18} />横幅壁纸<Check class="ml-auto" size={18} /></button>
+          <button class="theme-option" type="button"><Maximize size={18} />全屏透明</button>
+          <button class="theme-option" type="button"><Square size={18} />纯色背景</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="theme-section-title">
+          <span>横幅设置</span>
+        </div>
+        <div class="mt-2 grid gap-1.5">
+          <button class="theme-toggle-row is-on" type="button"><Text size={18} />首页横幅标题<span></span></button>
+          <button class="theme-toggle-row is-on" type="button"><Music2 size={18} />横幅轮播<span></span></button>
+          <button class="theme-toggle-row is-on" type="button"><Waves size={18} />水波纹动画<span></span></button>
+        </div>
+      </div>
+
+      <div>
+        <div class="theme-section-title">
+          <span>文章布局</span>
+        </div>
+        <div class="mt-2 grid grid-cols-2 gap-2">
+          <button class="theme-option is-selected justify-center" type="button"><LayoutList size={18} />列表<Check size={16} /></button>
+          <button class="theme-option justify-center" type="button"><Grid3X3 size={18} />网格</button>
+        </div>
+      </div>
+    </div>
   </section>
 </header>
 
@@ -150,6 +201,20 @@ const iconMap = {
   const searchPanel = document.querySelector('.search-panel');
   const searchInput = document.querySelector('.search-input');
   const searchResults = document.querySelector('.search-results');
+  const themeToggle = document.querySelector('.theme-toggle');
+  const themePanel = document.querySelector('.theme-panel');
+  const hueSlider = document.querySelector('.theme-hue-slider');
+  const hueValue = document.querySelector('.theme-hue-value');
+
+  const setThemeHue = (value) => {
+    document.documentElement.style.setProperty('--theme-hue', value);
+    if (hueValue) hueValue.textContent = value;
+    if (hueSlider instanceof HTMLInputElement) hueSlider.value = value;
+    localStorage.setItem('theme-hue', value);
+  };
+
+  const storedHue = localStorage.getItem('theme-hue');
+  if (storedHue) setThemeHue(storedHue);
 
   button?.addEventListener('click', () => {
     const isOpen = button.getAttribute('aria-expanded') === 'true';
@@ -202,7 +267,7 @@ const iconMap = {
     searchResults.innerHTML = matched
       .map(
         (item) => `
-              <a class="block rounded-xl px-3 py-2 transition hover:bg-sky-50" href="${item.href}">
+              <a class="theme-hover-bg block rounded-xl px-3 py-2 transition" href="${item.href}">
                 <div class="font-semibold text-slate-900">${item.title}</div>
                 <div class="mt-1 line-clamp-2 text-sm text-slate-500">${item.description}</div>
               </a>
@@ -223,6 +288,12 @@ const iconMap = {
     searchInput?.setAttribute('aria-expanded', 'false');
   };
 
+  const closeThemePanel = () => {
+    themePanel?.classList.remove('is-open');
+    themeToggle?.classList.remove('is-active');
+    themeToggle?.setAttribute('aria-expanded', 'false');
+  };
+
   searchInput?.addEventListener('focus', () => {
     closeDropdowns();
     openSearch();
@@ -231,17 +302,34 @@ const iconMap = {
   searchInput?.addEventListener('click', openSearch);
   searchInput?.addEventListener('input', renderSearchResults);
 
+  themeToggle?.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeDropdowns();
+    closeSearch();
+    const willOpen = !themePanel?.classList.contains('is-open');
+    themePanel?.classList.toggle('is-open', willOpen);
+    themeToggle.classList.toggle('is-active', willOpen);
+    themeToggle.setAttribute('aria-expanded', String(willOpen));
+  });
+
+  hueSlider?.addEventListener('input', (event) => {
+    const target = event.target;
+    if (target instanceof HTMLInputElement) setThemeHue(target.value);
+  });
+
   document.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (!target.closest('.dropdown')) closeDropdowns();
     if (!target.closest('.search-panel') && !target.closest('.search-shell')) closeSearch();
+    if (!target.closest('.theme-panel') && !target.closest('.theme-toggle')) closeThemePanel();
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeDropdowns();
       closeSearch();
+      closeThemePanel();
     }
   });
 
@@ -344,11 +432,133 @@ const iconMap = {
   }
 
   .dropdown.is-open .dropdown-menu,
-  .search-panel.is-open {
+  .search-panel.is-open,
+  .theme-panel.is-open {
     pointer-events: auto;
     visibility: visible;
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .theme-toggle.is-active {
+    background: rgba(15, 23, 42, 0.06);
+    color: rgba(24, 24, 27, 0.96);
+    box-shadow: none;
+    backdrop-filter: blur(16px);
+  }
+
+  .theme-panel {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.82)),
+      radial-gradient(circle at 100% 0%, hsl(var(--theme-hue) 86% 70% / 0.12), transparent 18rem);
+    color: rgb(24 24 27);
+  }
+
+  .theme-panel-content {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .theme-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: rgb(24 24 27);
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .theme-section-title::before {
+    width: 4px;
+    height: 19px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    content: "";
+  }
+
+  .theme-hue-value {
+    margin-left: auto;
+    background: var(--theme-primary-soft);
+    color: var(--color-primary-strong);
+    min-width: 2.6rem;
+    text-align: center;
+  }
+
+  .theme-hue-slider {
+    height: 22px;
+    cursor: pointer;
+    appearance: none;
+    border-radius: 7px;
+    background: linear-gradient(
+      90deg,
+      #f79ab0,
+      #f1d86b,
+      #78d99a,
+      #83d8ee,
+      #8aa6f8,
+      #d49df1,
+      #f79ab0
+    );
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+
+  .theme-hue-slider::-webkit-slider-thumb {
+    width: 10px;
+    height: 20px;
+    appearance: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+  }
+
+  .theme-option,
+  .theme-toggle-row {
+    display: flex;
+    min-height: 2.35rem;
+    align-items: center;
+    gap: 10px;
+    border-radius: 9px;
+    background: var(--theme-primary-softer);
+    padding: 0 0.9rem;
+    color: color-mix(in srgb, var(--theme-primary-strong) 72%, rgb(71 85 105));
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .theme-option:hover,
+  .theme-toggle-row:hover,
+  .theme-option.is-selected,
+  .theme-toggle-row.is-on {
+    background: var(--theme-primary-soft);
+    color: var(--theme-primary-strong);
+  }
+
+  .theme-option:active,
+  .theme-toggle-row:active {
+    transform: scale(0.98);
+  }
+
+  .theme-toggle-row span {
+    margin-left: auto;
+    width: 2.55rem;
+    height: 1.35rem;
+    border-radius: 999px;
+    background: var(--color-primary);
+    padding: 3px;
+  }
+
+  .theme-toggle-row span::after {
+    display: block;
+    width: 0.98rem;
+    height: 0.98rem;
+    margin-left: auto;
+    border-radius: 999px;
+    background: white;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+    content: "";
   }
 
   .dropdown:hover .dropdown-trigger,
